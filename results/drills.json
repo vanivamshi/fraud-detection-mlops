@@ -1,0 +1,57 @@
+[
+ {
+  "drill": "normal month is scored",
+  "passed": true,
+  "detail": "150936 rows, model 1"
+ },
+ {
+  "drill": "refuses a batch with missing column",
+  "passed": true,
+  "detail": "income: column_in_dataframe (1 cases)"
+ },
+ {
+  "drill": "refuses a batch with wrong unit (income in percent)",
+  "passed": true,
+  "detail": "income: in_range(0, 1) (127691 cases)"
+ },
+ {
+  "drill": "refuses a batch with unknown category",
+  "passed": true,
+  "detail": "device_os: isin(['linux', 'macintosh', 'other', 'windows', 'x11']) (37396 cases)"
+ },
+ {
+  "drill": "refuses a batch with empty values",
+  "passed": true,
+  "detail": "credit_risk_score: not_nullable (12770 cases)"
+ },
+ {
+  "drill": "refuses a batch with truncated file",
+  "passed": true,
+  "detail": "only 200 rows, expected at least 1000"
+ },
+ {
+  "drill": "untouched month raises no drift alarm",
+  "passed": true,
+  "detail": "score PSI 0.0349, shifted ['velocity_4w', 'velocity_24h', 'velocity_6h', 'credit_risk_score', 'proposed_credit_limit', 'date_of_birth_distinct_emails_4w']"
+ },
+ {
+  "drill": "sudden shift raises the drift alarm",
+  "passed": true,
+  "detail": "score PSI 0.1002"
+ },
+ {
+  "drill": "gate rejects a broken model",
+  "passed": true,
+  "detail": "0% chance of saving more, need 80%; calibration error 0.0176, limit 0.01"
+ },
+ {
+  "drill": "bad live model is rolled back once labels arrive",
+  "passed": true,
+  "detail": "live model went 2 -> 1"
+ },
+ {
+  "drill": "service keeps scoring when the registry is down",
+  "passed": true,
+  "detail": "reload 503, predict 200"
+ }
+]
